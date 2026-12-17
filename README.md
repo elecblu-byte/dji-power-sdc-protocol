@@ -8,6 +8,13 @@ cables and the expansion battery. Its four small signal pins carry a serial link
 This repository contains what has been decoded so far, sample captures, a decoder, a pcap converter and a
 Wireshark dissector.
 
+<p align="center">
+  <img src="docs/test-setup-overview.jpg" width="45%" alt="DJI Power 1000 V2 with a tapped SDC plug and an 8-channel logic analyzer">
+  <img src="docs/test-setup-sdc-plug.jpg" width="45%" alt="Close-up: SDC plug with the four signal contacts and both power contacts wired out, free SDC socket below">
+</p>
+<p align="center"><em>Test setup: SDC plug with the four signal contacts (purple) and both power contacts wired out,
+a cheap 24 MHz / 8-channel logic analyzer with PulseView, and the accessory side of the cable.</em></p>
+
 > [!WARNING]
 > Unofficial, not affiliated with or endorsed by DJI. Everything here is based on observation and may be wrong.
 > The SDC power pins carry **32–58.4 V at up to 42 A** (battery voltage). Shorts or bad injected packets can damage
@@ -26,6 +33,7 @@ Wireshark dissector.
 | Wake-up | ✅ station powers on when voltage is applied to the SDC power pins |
 | Expansion Battery 2000, drone cables | ❌ no captures yet |
 | Signal pin mapping of the connector | ❓ not documented yet |
+| ESP32 experiment base ([`firmware/`](firmware/)) | 🧪 v0.1.0, PC-tested against captures, **not tested on hardware yet** |
 
 ## Hardware / physical layer
 
@@ -214,7 +222,7 @@ Findings from opened accessories. Functions are **derived from photos, not measu
 
 ### SDC to XT60 power cable (12 V)
 
-![PCB inside the SDC to XT60 cable: component side (top) and back side (bottom)](sdc-xt60-cable-pcb.jpg)
+![PCB inside the SDC to XT60 cable: component side (top) and back side (bottom)](docs/sdc-xt60-cable-pcb.jpg)
 
 | Finding | Interpretation |
 |---|---|
@@ -257,6 +265,7 @@ read-protected; sniffing the data line is the realistic way in.
 | [`tools/dji_sdc_decode.py`](tools/dji_sdc_decode.py) | decode a PulseView `.sr` capture (UART → DUML → fields), needs `numpy` |
 | [`tools/dji_sdc_sr2pcap.py`](tools/dji_sdc_sr2pcap.py) | convert `.sr` to pcap (DLT_USER0) for Wireshark |
 | [`tools/dji_power_sdc.lua`](tools/dji_power_sdc.lua) | Wireshark dissector for command set `0x5a` |
+| [`firmware/`](firmware/) | ESP32 firmware: sniffer, 12 V ID switch and 1 kW charger emulation (experimental) |
 
 ```bash
 pip install numpy
