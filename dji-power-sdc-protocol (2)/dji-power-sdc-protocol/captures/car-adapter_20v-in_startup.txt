@@ -1,0 +1,40 @@
+   0.5651s D0 OK  src=0xab dst=0x8b seq=10628 request set=0x5a id=0x02 payload=01 
+   0.5668s D3 OK  src=0x8b dst=0xab seq=10628 response set=0x5a id=0x02 payload=00000000000b0000000000000000000000d700770000000000ef020000 U_out=0.11V I_out=0.00A U_in=0.00V I_in=0.00A active=0 P~0W T=21.5°C U_port=1.19V unknown=751
+   0.7656s D0 OK  src=0xab dst=0x8b seq=10632 request set=0x5a id=0x03 payload=01b414f3ff0000006400 U_batt=53.00V I_batt=-0.13A enable=0,0 ramp=100%
+   0.7681s D3 OK  src=0x8b dst=0xab seq=10632 response set=0x5a id=0x03 payload=00b4148c19000000640000 
+   1.3651s D0 OK  src=0xab dst=0x8b seq=10642 request set=0x5a id=0x02 payload=01 
+   1.3669s D3 OK  src=0x8b dst=0xab seq=10642 response set=0x5a id=0x02 payload=0000000000090000000000000000000000d800ed07000000005a000000 U_out=0.09V I_out=0.00A U_in=0.00V I_in=0.00A active=0 P~0W T=21.6°C U_port=20.29V unknown=90
+   1.5652s D0 OK  src=0xab dst=0x8b seq=10645 request set=0x5a id=0x03 payload=01b414f3ff0000006400 U_batt=53.00V I_batt=-0.13A enable=0,0 ramp=100%
+   1.5677s D3 OK  src=0x8b dst=0xab seq=10645 response set=0x5a id=0x03 payload=00b4148c19000000640000 
+   2.1652s D0 OK  src=0xab dst=0x8b seq=10649 request set=0x5a id=0x02 payload=01 
+   2.1669s D3 OK  src=0x8b dst=0xab seq=10649 response set=0x5a id=0x02 payload=0000000000090000000000000000000000d800eb0700000000ef020000 U_out=0.09V I_out=0.00A U_in=0.00V I_in=0.00A active=0 P~0W T=21.6°C U_port=20.27V unknown=751
+   2.3653s D0 OK  src=0xab dst=0x8b seq=10652 request set=0x5a id=0x03 payload=01b414f6ff0100003f00 U_batt=53.00V I_batt=-0.10A enable=1,0 ramp=63%
+   2.3678s D3 OK  src=0x8b dst=0xab seq=10652 response set=0x5a id=0x03 payload=00b4148f190100003f0000 
+   2.9653s D0 OK  src=0xab dst=0x8b seq=10660 request set=0x5a id=0x02 payload=01 
+   2.9670s D3 OK  src=0x8b dst=0xab seq=10660 response set=0x5a id=0x02 payload=0000000000de0700000308000000000000d700eb0700000000ef020000 U_out=20.14V I_out=0.00A U_in=20.51V I_in=0.00A active=0 P~0W T=21.5°C U_port=20.27V unknown=751
+   3.1653s D0 OK  src=0xab dst=0x8b seq=10666 request set=0x5a id=0x03 payload=01b414f4ff0100004200 U_batt=53.00V I_batt=-0.12A enable=1,0 ramp=66%
+   3.1678s D3 OK  src=0x8b dst=0xab seq=10666 response set=0x5a id=0x03 payload=00b4148d19010000420000 
+   3.7658s D0 OK  src=0xab dst=0x8b seq=10668 request set=0x5a id=0x02 payload=01 
+   3.7675s D3 OK  src=0x8b dst=0xab seq=10668 response set=0x5a id=0x02 payload=0000000000e00700000408000000010000d700eb0700000000ef020000 U_out=20.16V I_out=0.00A U_in=20.52V I_in=0.00A active=1 P~0W T=21.5°C U_port=20.27V unknown=751
+   3.9653s D0 OK  src=0xab dst=0x8b seq=10670 request set=0x5a id=0x03 payload=01b414f4ff0100004600 U_batt=53.00V I_batt=-0.12A enable=1,0 ramp=70%
+   3.9679s D3 OK  src=0x8b dst=0xab seq=10670 response set=0x5a id=0x03 payload=00b4148d19010000460000 
+   4.5654s D0 OK  src=0xab dst=0x8b seq=10680 request set=0x5a id=0x02 payload=01 
+   4.5671s D3 OK  src=0x8b dst=0xab seq=10680 response set=0x5a id=0x02 payload=0000000000e40700000408000000010000d700ed0700000000ee020000 U_out=20.20V I_out=0.00A U_in=20.52V I_in=0.00A active=1 P~0W T=21.5°C U_port=20.29V unknown=750
+   4.7659s D0 OK  src=0xab dst=0x8b seq=10684 request set=0x5a id=0x03 payload=01b414f3ff0101004900 U_batt=53.00V I_batt=-0.13A enable=1,1 ramp=73%
+   4.7684s D3 OK  src=0x8b dst=0xab seq=10684 response set=0x5a id=0x03 payload=00b4148c19010100490000 
+   5.3654s D0 OK  src=0xab dst=0x8b seq=10689 request set=0x5a id=0x02 payload=01 
+   5.3672s D3 OK  src=0x8b dst=0xab seq=10689 response set=0x5a id=0x02 payload=0000000000e80b0000f907000000010000d800e00700000000ef020000 U_out=30.48V I_out=0.00A U_in=20.41V I_in=0.00A active=1 P~0W T=21.6°C U_port=20.16V unknown=751
+   5.5654s D0 OK  src=0xab dst=0x8b seq=10691 request set=0x5a id=0x03 payload=01b414f4ff0101004c00 U_batt=53.00V I_batt=-0.12A enable=1,1 ramp=76%
+   5.5680s D3 OK  src=0x8b dst=0xab seq=10691 response set=0x5a id=0x03 payload=00b4148d190101004c0000 
+   6.1654s D0 OK  src=0xab dst=0x8b seq=10700 request set=0x5a id=0x02 payload=01 
+   6.1672s D3 OK  src=0x8b dst=0xab seq=10700 response set=0x5a id=0x02 payload=0000000000b6140000ff07030000010000d600e90700000000ee020000 U_out=53.02V I_out=0.00A U_in=20.47V I_in=0.03A active=1 P~0W T=21.4°C U_port=20.25V unknown=750
+   6.3655s D0 OK  src=0xab dst=0x8b seq=10704 request set=0x5a id=0x03 payload=01b414f3ff0101004f00 U_batt=53.00V I_batt=-0.13A enable=1,1 ramp=79%
+   6.3680s D3 OK  src=0x8b dst=0xab seq=10704 response set=0x5a id=0x03 payload=00b4148c190101004f0000 
+   6.9655s D0 OK  src=0xab dst=0x8b seq=10708 request set=0x5a id=0x02 payload=01 
+   6.9673s D3 OK  src=0x8b dst=0xab seq=10708 response set=0x5a id=0x02 payload=0000000000b8140300ff070c0000010100d700e80700000000ef020000 U_out=53.04V I_out=0.03A U_in=20.47V I_in=0.12A active=1 P~1W T=21.5°C U_port=20.24V unknown=751
+   7.1655s D0 OK  src=0xab dst=0x8b seq=10712 request set=0x5a id=0x03 payload=01b414f7ff0101005300 U_batt=53.00V I_batt=-0.09A enable=1,1 ramp=83%
+   7.1681s D3 OK  src=0x8b dst=0xab seq=10712 response set=0x5a id=0x03 payload=00b4149019010100530000 
+   7.7660s D0 OK  src=0xab dst=0x8b seq=10718 request set=0x5a id=0x02 payload=01 
+   7.7678s D3 OK  src=0x8b dst=0xab seq=10718 response set=0x5a id=0x02 payload=0000000000b8140400fe070e0000010200d700e60700000000ef020000 U_out=53.04V I_out=0.04A U_in=20.46V I_in=0.14A active=1 P~2W T=21.5°C U_port=20.22V unknown=751
+   7.9656s D0 OK  src=0xab dst=0x8b seq=10722 request set=0x5a id=0x03 payload=01b414f7ff0101005700 U_batt=53.00V I_batt=-0.09A enable=1,1 ramp=87%
+   7.9682s D3 OK  src=0x8b dst=0xab seq=10722 response set=0x5a id=0x03 payload=00b4149019010100570000 
