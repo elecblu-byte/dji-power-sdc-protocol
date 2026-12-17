@@ -1,0 +1,243 @@
+   0.1818s D1 OK  src=0xab dst=0x6c seq= 3133 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   0.1853s D0 OK  src=0x6c dst=0xab seq= 3133 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   0.5823s D1 OK  src=0xab dst=0x6c seq= 3135 request set=0x5a id=0x70 payload=017814eeff0000 charger_enable=1 U_batt=52.40V I_batt=-0.18A
+   0.5850s D0 OK  src=0x6c dst=0xab seq= 3135 response set=0x5a id=0x70 payload=0000020000000000000a000000000078140000000000000000000000000000eb00000000000000000000000000000000e803001d0001 U_out=0.00V I_out=0.10A U_in=52.40V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=0.29V b50=0 b53=1
+   0.7818s D1 OK  src=0xab dst=0x6c seq= 3139 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   0.7853s D0 OK  src=0x6c dst=0xab seq= 3139 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   1.1818s D1 OK  src=0xab dst=0x6c seq= 3145 request set=0x5a id=0x70 payload=017814f0ff0000 charger_enable=1 U_batt=52.40V I_batt=-0.16A
+   1.1837s D0 OK  src=0x6c dst=0xab seq= 3145 response set=0x5a id=0x70 payload=0000020000000000000a000000000078140000000000000000000000000000eb00000000000000000000000000000000e803001d0001 U_out=0.00V I_out=0.10A U_in=52.40V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=0.29V b50=0 b53=1
+   1.3819s D1 OK  src=0xab dst=0x6c seq= 3149 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   1.3855s D0 OK  src=0x6c dst=0xab seq= 3149 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   1.7819s D1 OK  src=0xab dst=0x6c seq= 3155 request set=0x5a id=0x70 payload=017914f0ff0000 charger_enable=1 U_batt=52.41V I_batt=-0.16A
+   1.7846s D0 OK  src=0x6c dst=0xab seq= 3155 response set=0x5a id=0x70 payload=0000000000000000000a000000000078140000000000000000000000000000eb00000000000001000000000200000000e80300b90401 U_out=0.00V I_out=0.10A U_in=52.40V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.09V b50=0 b53=1
+   1.9818s D1 OK  src=0xab dst=0x6c seq= 3156 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   1.9854s D0 OK  src=0x6c dst=0xab seq= 3156 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   2.3819s D1 OK  src=0xab dst=0x6c seq= 3158 request set=0x5a id=0x70 payload=007914f0ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.16A
+   2.3846s D0 OK  src=0x6c dst=0xab seq= 3158 response set=0x5a id=0x70 payload=0000000000000000000a000000000029120000000000000000000000000000eb00000000000000000000000000000000e80300a90101 U_out=0.00V I_out=0.10A U_in=46.49V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=4.25V b50=0 b53=1
+   2.5824s D1 OK  src=0xab dst=0x6c seq= 3162 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   2.5859s D0 OK  src=0x6c dst=0xab seq= 3162 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   2.9820s D1 OK  src=0xab dst=0x6c seq= 3170 request set=0x5a id=0x70 payload=007914f1ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.15A
+   2.9847s D0 OK  src=0x6c dst=0xab seq= 3170 response set=0x5a id=0x70 payload=0000000000000000000a0000000000970e0000000000000000000000000000eb00000000000000000000000000000000e803001d0001 U_out=0.00V I_out=0.10A U_in=37.35V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=0.29V b50=0 b53=1
+   3.1819s D1 OK  src=0xab dst=0x6c seq= 3173 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   3.1855s D0 OK  src=0x6c dst=0xab seq= 3173 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   3.5824s D1 OK  src=0xab dst=0x6c seq= 3176 request set=0x5a id=0x70 payload=007914f1ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.15A
+   3.5852s D0 OK  src=0x6c dst=0xab seq= 3176 response set=0x5a id=0x70 payload=0000000000000000000a00000000007c0c0000000000000000000000000000eb00000000000001000000000200000000e80300b90401 U_out=0.00V I_out=0.10A U_in=31.96V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.09V b50=0 b53=1
+   3.7820s D1 OK  src=0xab dst=0x6c seq= 3180 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   3.7856s D0 OK  src=0x6c dst=0xab seq= 3180 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   4.1820s D1 OK  src=0xab dst=0x6c seq= 3183 request set=0x5a id=0x70 payload=007914f3ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.13A
+   4.1848s D0 OK  src=0x6c dst=0xab seq= 3183 response set=0x5a id=0x70 payload=0000000000000000000a000000000004070000000000000000000000000000eb00000000000001000000000200000000e80300b90401 U_out=0.00V I_out=0.10A U_in=17.96V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.09V b50=0 b53=1
+   4.3820s D1 OK  src=0xab dst=0x6c seq= 3186 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   4.3856s D0 OK  src=0x6c dst=0xab seq= 3186 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   4.7821s D1 OK  src=0xab dst=0x6c seq= 3193 request set=0x5a id=0x70 payload=007914f3ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.13A
+   4.7847s D0 OK  src=0x6c dst=0xab seq= 3193 response set=0x5a id=0x70 payload=0000000000000000000a0000000000a7040000000000000000000000000000eb00000000000001000000000200000000e80300b50401 U_out=0.00V I_out=0.10A U_in=11.91V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.05V b50=0 b53=1
+   4.9821s D1 OK  src=0xab dst=0x6c seq= 3198 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   4.9857s D0 OK  src=0x6c dst=0xab seq= 3198 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   5.3821s D1 OK  src=0xab dst=0x6c seq= 3200 request set=0x5a id=0x70 payload=007914f3ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.13A
+   5.3848s D0 OK  src=0x6c dst=0xab seq= 3200 response set=0x5a id=0x70 payload=0000000000000000000a000000000096040000000000000000000000000000eb00000000000001000000000200000000e80300b50401 U_out=0.00V I_out=0.10A U_in=11.74V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.05V b50=0 b53=1
+   5.5826s D1 OK  src=0xab dst=0x6c seq= 3201 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   5.5861s D0 OK  src=0x6c dst=0xab seq= 3201 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   5.9821s D1 OK  src=0xab dst=0x6c seq= 3207 request set=0x5a id=0x70 payload=007914f3ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.13A
+   5.9848s D0 OK  src=0x6c dst=0xab seq= 3207 response set=0x5a id=0x70 payload=0000000000000000000a00000000007a040000000000000000000000000000eb00000000000001000000000200000000e80300b50401 U_out=0.00V I_out=0.10A U_in=11.46V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.05V b50=0 b53=1
+   6.1822s D1 OK  src=0xab dst=0x6c seq= 3211 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   6.1857s D0 OK  src=0x6c dst=0xab seq= 3211 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   6.5827s D1 OK  src=0xab dst=0x6c seq= 3217 request set=0x5a id=0x70 payload=007914f3ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.13A
+   6.5853s D0 OK  src=0x6c dst=0xab seq= 3217 response set=0x5a id=0x70 payload=0000000000000000000a00000000005f040000000000000000000000000000eb00000000000001000000000200000000e80300b20401 U_out=0.00V I_out=0.10A U_in=11.19V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.02V b50=0 b53=1
+   6.7821s D1 OK  src=0xab dst=0x6c seq= 3220 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   6.7857s D0 OK  src=0x6c dst=0xab seq= 3220 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   7.1822s D1 OK  src=0xab dst=0x6c seq= 3223 request set=0x5a id=0x70 payload=007914f1ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.15A
+   7.1849s D0 OK  src=0x6c dst=0xab seq= 3223 response set=0x5a id=0x70 payload=0000020000000000000a000000000031040000000000000000000000000000eb00000000000001000000000200000000e80300b20401 U_out=0.00V I_out=0.10A U_in=10.73V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.02V b50=0 b53=1
+   7.3822s D1 OK  src=0xab dst=0x6c seq= 3225 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   7.3857s D0 OK  src=0x6c dst=0xab seq= 3225 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   7.7832s D1 OK  src=0xab dst=0x6c seq= 3231 request set=0x5a id=0x70 payload=007914f1ff0000 charger_enable=0 U_batt=52.41V I_batt=-0.15A
+   7.7860s D0 OK  src=0x6c dst=0xab seq= 3231 response set=0x5a id=0x70 payload=0000020000000000000a0000000000f40a0000000000000000000000000000eb00000000000001000000000200000000e80300b50401 U_out=0.00V I_out=0.10A U_in=28.04V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.05V b50=0 b53=1
+   7.9832s D1 OK  src=0xab dst=0x6c seq= 3235 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   7.9868s D0 OK  src=0x6c dst=0xab seq= 3235 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   8.3833s D1 OK  src=0xab dst=0x6c seq= 3241 request set=0x5a id=0x70 payload=017914e8ff0000 charger_enable=1 U_batt=52.41V I_batt=-0.24A
+   8.3860s D0 OK  src=0x6c dst=0xab seq= 3241 response set=0x5a id=0x70 payload=0000020000000000000a00000000007b140000000000000000000000000000eb00000000000001000000000200000000e80300b50401 U_out=0.00V I_out=0.10A U_in=52.43V I_in=0.00A P=0W T=23.5°C Pmax=1000W U_12V=12.05V b50=0 b53=1
+   8.5838s D1 OK  src=0xab dst=0x6c seq= 3243 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   8.5873s D0 OK  src=0x6c dst=0xab seq= 3243 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   8.9823s D1 OK  src=0xab dst=0x6c seq= 3247 request set=0x5a id=0x70 payload=017514c7ff0000 charger_enable=1 U_batt=52.37V I_batt=-0.57A
+   8.9850s D0 OK  src=0x6c dst=0xab seq= 3247 response set=0x5a id=0x70 payload=00000200001405000082000000000074141d0000000f000000000000000000eb00000000000001000000000200000000e80300060501 U_out=13.00V I_out=1.30A U_in=52.36V I_in=0.29A P=15W T=23.5°C Pmax=1000W U_12V=12.86V b50=0 b53=1
+   9.1823s D1 OK  src=0xab dst=0x6c seq= 3248 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   9.1859s D0 OK  src=0x6c dst=0xab seq= 3248 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   9.5828s D1 OK  src=0xab dst=0x6c seq= 3254 request set=0x5a id=0x70 payload=017514c7ff0000 charger_enable=1 U_batt=52.37V I_batt=-0.57A
+   9.5855s D0 OK  src=0x6c dst=0xab seq= 3254 response set=0x5a id=0x70 payload=00000200001605000082000000000074141d0000000f000000000000000000eb00000000000001000000000200000000e80300040501 U_out=13.02V I_out=1.30A U_in=52.36V I_in=0.29A P=15W T=23.5°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+   9.7824s D1 OK  src=0xab dst=0x6c seq= 3259 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+   9.7860s D0 OK  src=0x6c dst=0xab seq= 3259 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  10.1824s D1 OK  src=0xab dst=0x6c seq= 3265 request set=0x5a id=0x70 payload=017514c7ff0000 charger_enable=1 U_batt=52.37V I_batt=-0.57A
+  10.1851s D0 OK  src=0x6c dst=0xab seq= 3265 response set=0x5a id=0x70 payload=00000200001205000082000000000074141d0000000f000000000000000000ec00000000000001000000000200000000e80300040501 U_out=12.98V I_out=1.30A U_in=52.36V I_in=0.29A P=15W T=23.6°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  10.3824s D1 OK  src=0xab dst=0x6c seq= 3266 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  10.3860s D0 OK  src=0x6c dst=0xab seq= 3266 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  10.7824s D1 OK  src=0xab dst=0x6c seq= 3269 request set=0x5a id=0x70 payload=017514c7ff0000 charger_enable=1 U_batt=52.37V I_batt=-0.57A
+  10.7851s D0 OK  src=0x6c dst=0xab seq= 3269 response set=0x5a id=0x70 payload=00000200001205000082000000000074141d0000000f000000000000000000ec00000000000001000000000200000000e80300040501 U_out=12.98V I_out=1.30A U_in=52.36V I_in=0.29A P=15W T=23.6°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  10.9825s D1 OK  src=0xab dst=0x6c seq= 3273 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  10.9860s D0 OK  src=0x6c dst=0xab seq= 3273 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  11.3825s D1 OK  src=0xab dst=0x6c seq= 3279 request set=0x5a id=0x70 payload=017514c9ff0000 charger_enable=1 U_batt=52.37V I_batt=-0.55A
+  11.3852s D0 OK  src=0x6c dst=0xab seq= 3279 response set=0x5a id=0x70 payload=00000200001205000078000000000074141d0000000f000000000000000000ed00000000000001000000000200000000e80300070501 U_out=12.98V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=23.7°C Pmax=1000W U_12V=12.87V b50=0 b53=1
+  11.5830s D1 OK  src=0xab dst=0x6c seq= 3282 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  11.5866s D0 OK  src=0x6c dst=0xab seq= 3282 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  11.9825s D1 OK  src=0xab dst=0x6c seq= 3287 request set=0x5a id=0x70 payload=017514c9ff0000 charger_enable=1 U_batt=52.37V I_batt=-0.55A
+  11.9852s D0 OK  src=0x6c dst=0xab seq= 3287 response set=0x5a id=0x70 payload=00000200001605000078000000000074141d0000000f000000000000000000ee00000000000001000000000200000000e80300040501 U_out=13.02V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=23.8°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  12.1825s D1 OK  src=0xab dst=0x6c seq= 3290 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  12.1861s D0 OK  src=0x6c dst=0xab seq= 3290 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  12.5830s D1 OK  src=0xab dst=0x6c seq= 3292 request set=0x5a id=0x70 payload=017414caff0000 charger_enable=1 U_batt=52.36V I_batt=-0.54A
+  12.5857s D0 OK  src=0x6c dst=0xab seq= 3292 response set=0x5a id=0x70 payload=0000020000130500007800000000007414130000000a000000000000000000ef00000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.20A U_in=52.36V I_in=0.19A P=10W T=23.9°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  12.7826s D1 OK  src=0xab dst=0x6c seq= 3296 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  12.7861s D0 OK  src=0x6c dst=0xab seq= 3296 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  13.1826s D1 OK  src=0xab dst=0x6c seq= 3303 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  13.1853s D0 OK  src=0x6c dst=0xab seq= 3303 response set=0x5a id=0x70 payload=00000200001305000082000000000074142700000014000000000000000000ef00000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.30A U_in=52.36V I_in=0.39A P=20W T=23.9°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  13.3826s D1 OK  src=0xab dst=0x6c seq= 3307 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  13.3862s D0 OK  src=0x6c dst=0xab seq= 3307 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  13.7826s D1 OK  src=0xab dst=0x6c seq= 3311 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  13.7854s D0 OK  src=0x6c dst=0xab seq= 3311 response set=0x5a id=0x70 payload=00000200001205000078000000000074141d0000000f000000000000000000f000000000000001000000000200000000e80300040501 U_out=12.98V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=24.0°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  13.9826s D1 OK  src=0xab dst=0x6c seq= 3312 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  13.9861s D0 OK  src=0x6c dst=0xab seq= 3312 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  14.3854s D0 OK  src=0x6c dst=0xab seq= 3316 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f000000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.0°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  14.5867s D0 OK  src=0x6c dst=0xab seq= 3320 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  14.9827s D1 OK  src=0xab dst=0x6c seq= 3327 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  14.9854s D0 OK  src=0x6c dst=0xab seq= 3327 response set=0x5a id=0x70 payload=00000200001305000078000000000074141d0000000f000000000000000000f100000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=24.1°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  15.1827s D1 OK  src=0xab dst=0x6c seq= 3331 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  15.1863s D0 OK  src=0x6c dst=0xab seq= 3331 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  15.5832s D1 OK  src=0xab dst=0x6c seq= 3333 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  15.5859s D0 OK  src=0x6c dst=0xab seq= 3333 response set=0x5a id=0x70 payload=00000200001305000078000000000074142700000014000000000000000000f100000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.20A U_in=52.36V I_in=0.39A P=20W T=24.1°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  15.7828s D1 OK  src=0xab dst=0x6c seq= 3336 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  15.7863s D0 OK  src=0x6c dst=0xab seq= 3336 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  16.1828s D1 OK  src=0xab dst=0x6c seq= 3341 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  16.1855s D0 OK  src=0x6c dst=0xab seq= 3341 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f100000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.1°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  16.3828s D1 OK  src=0xab dst=0x6c seq= 3344 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  16.3864s D0 OK  src=0x6c dst=0xab seq= 3344 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  16.7828s D1 OK  src=0xab dst=0x6c seq= 3351 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  16.7855s D0 OK  src=0x6c dst=0xab seq= 3351 response set=0x5a id=0x70 payload=00000200001305000078000000000074141d0000000f000000000000000000f100000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=24.1°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  16.9828s D1 OK  src=0xab dst=0x6c seq= 3354 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  16.9864s D0 OK  src=0x6c dst=0xab seq= 3354 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  17.3828s D1 OK  src=0xab dst=0x6c seq= 3357 request set=0x5a id=0x70 payload=017414cdff0000 charger_enable=1 U_batt=52.36V I_batt=-0.51A
+  17.3856s D0 OK  src=0x6c dst=0xab seq= 3357 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f100000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.1°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  17.5833s D1 OK  src=0xab dst=0x6c seq= 3358 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  17.5868s D0 OK  src=0x6c dst=0xab seq= 3358 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  17.9829s D1 OK  src=0xab dst=0x6c seq= 3364 request set=0x5a id=0x70 payload=017414cdff0000 charger_enable=1 U_batt=52.36V I_batt=-0.51A
+  17.9856s D0 OK  src=0x6c dst=0xab seq= 3364 response set=0x5a id=0x70 payload=00000200001605000078000000000074141d0000000f000000000000000000f200000000000001000000000200000000e80300080501 U_out=13.02V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=24.2°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  18.1829s D1 OK  src=0xab dst=0x6c seq= 3368 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  18.1865s D0 OK  src=0x6c dst=0xab seq= 3368 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  18.5834s D1 OK  src=0xab dst=0x6c seq= 3375 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  18.5861s D0 OK  src=0x6c dst=0xab seq= 3375 response set=0x5a id=0x70 payload=00000200001305000000000000000074140000000000000000000000000000f200000000000001000000000200000000e80300080501 U_out=12.99V I_out=0.00A U_in=52.36V I_in=0.00A P=0W T=24.2°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  18.7829s D1 OK  src=0xab dst=0x6c seq= 3377 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  18.7864s D0 OK  src=0x6c dst=0xab seq= 3377 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  19.1829s D1 OK  src=0xab dst=0x6c seq= 3379 request set=0x5a id=0x70 payload=017414ccff0000 charger_enable=1 U_batt=52.36V I_batt=-0.52A
+  19.1856s D0 OK  src=0x6c dst=0xab seq= 3379 response set=0x5a id=0x70 payload=00000200001505000000000000000078140000000000000000000000000000f200000000000001000000000200000000e80300030501 U_out=13.01V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.2°C Pmax=1000W U_12V=12.83V b50=0 b53=1
+  19.3830s D1 OK  src=0xab dst=0x6c seq= 3382 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  19.3865s D0 OK  src=0x6c dst=0xab seq= 3382 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  19.7830s D1 OK  src=0xab dst=0x6c seq= 3389 request set=0x5a id=0x70 payload=017714e8ff0000 charger_enable=1 U_batt=52.39V I_batt=-0.24A
+  19.7857s D0 OK  src=0x6c dst=0xab seq= 3389 response set=0x5a id=0x70 payload=00000200001505000000000000000078140000000000000000000000000000f300000000000001000000000200000000e80300030501 U_out=13.01V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.3°C Pmax=1000W U_12V=12.83V b50=0 b53=1
+  19.9830s D1 OK  src=0xab dst=0x6c seq= 3392 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  19.9866s D0 OK  src=0x6c dst=0xab seq= 3392 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  20.3830s D1 OK  src=0xab dst=0x6c seq= 3398 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  20.3857s D0 OK  src=0x6c dst=0xab seq= 3398 response set=0x5a id=0x70 payload=00000200001105000000000000000078140000000000000000000000000000f300000000000001000000000200000000e80300ff0401 U_out=12.97V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.3°C Pmax=1000W U_12V=12.79V b50=0 b53=1
+  20.5835s D1 OK  src=0xab dst=0x6c seq= 3400 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  20.5871s D0 OK  src=0x6c dst=0xab seq= 3400 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  20.9831s D1 OK  src=0xab dst=0x6c seq= 3403 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  20.9858s D0 OK  src=0x6c dst=0xab seq= 3403 response set=0x5a id=0x70 payload=00000200001505000082000000000074141d0000000f000000000000000000f300000000000001000000000200000000e80300030501 U_out=13.01V I_out=1.30A U_in=52.36V I_in=0.29A P=15W T=24.3°C Pmax=1000W U_12V=12.83V b50=0 b53=1
+  21.1831s D1 OK  src=0xab dst=0x6c seq= 3405 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  21.1866s D0 OK  src=0x6c dst=0xab seq= 3405 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  21.5836s D1 OK  src=0xab dst=0x6c seq= 3412 request set=0x5a id=0x70 payload=017414c9ff0000 charger_enable=1 U_batt=52.36V I_batt=-0.55A
+  21.5863s D0 OK  src=0x6c dst=0xab seq= 3412 response set=0x5a id=0x70 payload=00000200001205000078000000000074141d0000000f000000000000000000f300000000000001000000000200000000e80300000501 U_out=12.98V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=24.3°C Pmax=1000W U_12V=12.80V b50=0 b53=1
+  21.7832s D1 OK  src=0xab dst=0x6c seq= 3417 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  21.7868s D0 OK  src=0x6c dst=0xab seq= 3417 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  22.1832s D1 OK  src=0xab dst=0x6c seq= 3421 request set=0x5a id=0x70 payload=017414c9ff0000 charger_enable=1 U_batt=52.36V I_batt=-0.55A
+  22.1859s D0 OK  src=0x6c dst=0xab seq= 3421 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f300000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.3°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  22.3831s D1 OK  src=0xab dst=0x6c seq= 3423 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  22.3867s D0 OK  src=0x6c dst=0xab seq= 3423 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  22.7831s D1 OK  src=0xab dst=0x6c seq= 3426 request set=0x5a id=0x70 payload=017414caff0000 charger_enable=1 U_batt=52.36V I_batt=-0.54A
+  22.7858s D0 OK  src=0x6c dst=0xab seq= 3426 response set=0x5a id=0x70 payload=00000200001305000078000000000074141d0000000f000000000000000000f300000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=24.3°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  22.9832s D1 OK  src=0xab dst=0x6c seq= 3430 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  22.9868s D0 OK  src=0x6c dst=0xab seq= 3430 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  23.3833s D1 OK  src=0xab dst=0x6c seq= 3437 request set=0x5a id=0x70 payload=017414cdff0000 charger_enable=1 U_batt=52.36V I_batt=-0.51A
+  23.3860s D0 OK  src=0x6c dst=0xab seq= 3437 response set=0x5a id=0x70 payload=0000020000130500006400000000007414130000000a000000000000000000f300000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.00A U_in=52.36V I_in=0.19A P=10W T=24.3°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  23.5837s D1 OK  src=0xab dst=0x6c seq= 3440 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  23.5873s D0 OK  src=0x6c dst=0xab seq= 3440 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  23.9832s D1 OK  src=0xab dst=0x6c seq= 3444 request set=0x5a id=0x70 payload=017414cdff0000 charger_enable=1 U_batt=52.36V I_batt=-0.51A
+  23.9859s D0 OK  src=0x6c dst=0xab seq= 3444 response set=0x5a id=0x70 payload=0000020000130500006e000000000074141d0000000f000000000000000000f300000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.29A P=15W T=24.3°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  24.1833s D1 OK  src=0xab dst=0x6c seq= 3446 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  24.1868s D0 OK  src=0x6c dst=0xab seq= 3446 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  24.5838s D1 OK  src=0xab dst=0x6c seq= 3450 request set=0x5a id=0x70 payload=017314ccff0000 charger_enable=1 U_batt=52.35V I_batt=-0.52A
+  24.5865s D0 OK  src=0x6c dst=0xab seq= 3450 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f300000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.3°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  24.7833s D1 OK  src=0xab dst=0x6c seq= 3454 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  24.7869s D0 OK  src=0x6c dst=0xab seq= 3454 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  25.1834s D1 OK  src=0xab dst=0x6c seq= 3460 request set=0x5a id=0x70 payload=017314ccff0000 charger_enable=1 U_batt=52.35V I_batt=-0.52A
+  25.1861s D0 OK  src=0x6c dst=0xab seq= 3460 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f300000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.3°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  25.3834s D1 OK  src=0xab dst=0x6c seq= 3464 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  25.3870s D0 OK  src=0x6c dst=0xab seq= 3464 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  25.7834s D1 OK  src=0xab dst=0x6c seq= 3468 request set=0x5a id=0x70 payload=017314cdff0000 charger_enable=1 U_batt=52.35V I_batt=-0.51A
+  25.7861s D0 OK  src=0x6c dst=0xab seq= 3468 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f300000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.3°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  25.9834s D1 OK  src=0xab dst=0x6c seq= 3469 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  25.9869s D0 OK  src=0x6c dst=0xab seq= 3469 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  26.3834s D1 OK  src=0xab dst=0x6c seq= 3473 request set=0x5a id=0x70 payload=017314cdff0000 charger_enable=1 U_batt=52.35V I_batt=-0.51A
+  26.3861s D0 OK  src=0x6c dst=0xab seq= 3473 response set=0x5a id=0x70 payload=0000020000130500006e00000000007414130000000a000000000000000000f300000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.3°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  26.5839s D1 OK  src=0xab dst=0x6c seq= 3478 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  26.5875s D0 OK  src=0x6c dst=0xab seq= 3478 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  26.9835s D1 OK  src=0xab dst=0x6c seq= 3485 request set=0x5a id=0x70 payload=017314cfff0000 charger_enable=1 U_batt=52.35V I_batt=-0.49A
+  26.9862s D0 OK  src=0x6c dst=0xab seq= 3485 response set=0x5a id=0x70 payload=00000200001605000000000000000078140000000000000000000000000000f300000000000001000000000200000000e80300080501 U_out=13.02V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.3°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  27.1834s D1 OK  src=0xab dst=0x6c seq= 3487 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  27.1870s D0 OK  src=0x6c dst=0xab seq= 3487 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  27.5839s D1 OK  src=0xab dst=0x6c seq= 3490 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  27.5866s D0 OK  src=0x6c dst=0xab seq= 3490 response set=0x5a id=0x70 payload=0000020000150500000a000000000074140000000000000000000000000000f300000000000001000000000200000000e80300ff0401 U_out=13.01V I_out=0.10A U_in=52.36V I_in=0.00A P=0W T=24.3°C Pmax=1000W U_12V=12.79V b50=0 b53=1
+  27.7835s D1 OK  src=0xab dst=0x6c seq= 3493 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  27.7871s D0 OK  src=0x6c dst=0xab seq= 3493 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  28.1836s D1 OK  src=0xab dst=0x6c seq= 3498 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  28.1863s D0 OK  src=0x6c dst=0xab seq= 3498 response set=0x5a id=0x70 payload=0000020000140500000a000000000078140900000005000000000000000000f400000000000001000000000200000000e80300020501 U_out=13.00V I_out=0.10A U_in=52.40V I_in=0.09A P=5W T=24.4°C Pmax=1000W U_12V=12.82V b50=0 b53=1
+  28.3835s D1 OK  src=0xab dst=0x6c seq= 3501 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  28.3871s D0 OK  src=0x6c dst=0xab seq= 3501 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  28.7836s D1 OK  src=0xab dst=0x6c seq= 3509 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  28.7863s D0 OK  src=0x6c dst=0xab seq= 3509 response set=0x5a id=0x70 payload=00000200001405000000000000000078140000000000000000000000000000f400000000000001000000000200000000e80300020501 U_out=13.00V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.4°C Pmax=1000W U_12V=12.82V b50=0 b53=1
+  28.9836s D1 OK  src=0xab dst=0x6c seq= 3511 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  28.9871s D0 OK  src=0x6c dst=0xab seq= 3511 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  29.3836s D1 OK  src=0xab dst=0x6c seq= 3513 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  29.3863s D0 OK  src=0x6c dst=0xab seq= 3513 response set=0x5a id=0x70 payload=00000200001505000000000000000078140000000000000000000000000000f400000000000001000000000200000000e80300030501 U_out=13.01V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.4°C Pmax=1000W U_12V=12.83V b50=0 b53=1
+  29.5841s D1 OK  src=0xab dst=0x6c seq= 3515 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  29.5876s D0 OK  src=0x6c dst=0xab seq= 3515 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  29.9836s D1 OK  src=0xab dst=0x6c seq= 3522 request set=0x5a id=0x70 payload=017614e5ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.27A
+  29.9863s D0 OK  src=0x6c dst=0xab seq= 3522 response set=0x5a id=0x70 payload=0000020000150500000a000000000078140900000005000000000000000000f400000000000001000000000200000000e80300030501 U_out=13.01V I_out=0.10A U_in=52.40V I_in=0.09A P=5W T=24.4°C Pmax=1000W U_12V=12.83V b50=0 b53=1
+  30.1837s D1 OK  src=0xab dst=0x6c seq= 3526 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  30.1873s D0 OK  src=0x6c dst=0xab seq= 3526 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  30.5842s D1 OK  src=0xab dst=0x6c seq= 3532 request set=0x5a id=0x70 payload=017614e5ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.27A
+  30.5869s D0 OK  src=0x6c dst=0xab seq= 3532 response set=0x5a id=0x70 payload=0000020000110500000a000000000078140900000005000000000000000000f400000000000001000000000200000000e80300060501 U_out=12.97V I_out=0.10A U_in=52.40V I_in=0.09A P=5W T=24.4°C Pmax=1000W U_12V=12.86V b50=0 b53=1
+  30.7836s D1 OK  src=0xab dst=0x6c seq= 3534 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  30.7872s D0 OK  src=0x6c dst=0xab seq= 3534 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  31.1837s D1 OK  src=0xab dst=0x6c seq= 3536 request set=0x5a id=0x70 payload=017614eaff0000 charger_enable=1 U_batt=52.38V I_batt=-0.22A
+  31.1864s D0 OK  src=0x6c dst=0xab seq= 3536 response set=0x5a id=0x70 payload=00000200001105000000000000000078140000000000000000000000000000f400000000000001000000000200000000e80300060501 U_out=12.97V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.4°C Pmax=1000W U_12V=12.86V b50=0 b53=1
+  31.3838s D1 OK  src=0xab dst=0x6c seq= 3539 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  31.3873s D0 OK  src=0x6c dst=0xab seq= 3539 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  31.7838s D1 OK  src=0xab dst=0x6c seq= 3547 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  31.7865s D0 OK  src=0x6c dst=0xab seq= 3547 response set=0x5a id=0x70 payload=00000200001505000000000000000078140000000000000000000000000000f400000000000001000000000200000000e80300030501 U_out=13.01V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.4°C Pmax=1000W U_12V=12.83V b50=0 b53=1
+  31.9838s D1 OK  src=0xab dst=0x6c seq= 3550 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  31.9873s D0 OK  src=0x6c dst=0xab seq= 3550 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  32.3837s D1 OK  src=0xab dst=0x6c seq= 3554 request set=0x5a id=0x70 payload=017614e8ff0000 charger_enable=1 U_batt=52.38V I_batt=-0.24A
+  32.3865s D0 OK  src=0x6c dst=0xab seq= 3554 response set=0x5a id=0x70 payload=0000020000150500006e00000000007414130000000a000000000000000000f400000000000001000000000200000000e80300030501 U_out=13.01V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.4°C Pmax=1000W U_12V=12.83V b50=0 b53=1
+  32.5843s D1 OK  src=0xab dst=0x6c seq= 3556 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  32.5878s D0 OK  src=0x6c dst=0xab seq= 3556 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  32.9838s D1 OK  src=0xab dst=0x6c seq= 3560 request set=0x5a id=0x70 payload=017314d0ff0000 charger_enable=1 U_batt=52.35V I_batt=-0.48A
+  32.9865s D0 OK  src=0x6c dst=0xab seq= 3560 response set=0x5a id=0x70 payload=0000020000130500006e000000000074141d0000000f000000000000000000f400000000000001000000000200000000e80300040501 U_out=12.99V I_out=1.10A U_in=52.36V I_in=0.29A P=15W T=24.4°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  33.1838s D1 OK  src=0xab dst=0x6c seq= 3563 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  33.1874s D0 OK  src=0x6c dst=0xab seq= 3563 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  33.5843s D1 OK  src=0xab dst=0x6c seq= 3569 request set=0x5a id=0x70 payload=017314d0ff0000 charger_enable=1 U_batt=52.35V I_batt=-0.48A
+  33.5870s D0 OK  src=0x6c dst=0xab seq= 3569 response set=0x5a id=0x70 payload=00000200001305000078000000000074141d0000000f000000000000000000f400000000000001000000000200000000e80300080501 U_out=12.99V I_out=1.20A U_in=52.36V I_in=0.29A P=15W T=24.4°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  33.7839s D1 OK  src=0xab dst=0x6c seq= 3575 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  33.7875s D0 OK  src=0x6c dst=0xab seq= 3575 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  34.1839s D1 OK  src=0xab dst=0x6c seq= 3578 request set=0x5a id=0x70 payload=017314caff0000 charger_enable=1 U_batt=52.35V I_batt=-0.54A
+  34.1866s D0 OK  src=0x6c dst=0xab seq= 3578 response set=0x5a id=0x70 payload=0000020000160500006e00000000007414130000000a000000000000000000f400000000000001000000000200000000e80300080501 U_out=13.02V I_out=1.10A U_in=52.36V I_in=0.19A P=10W T=24.4°C Pmax=1000W U_12V=12.88V b50=0 b53=1
+  34.3839s D1 OK  src=0xab dst=0x6c seq= 3579 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  34.3874s D0 OK  src=0x6c dst=0xab seq= 3579 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  34.7839s D1 OK  src=0xab dst=0x6c seq= 3584 request set=0x5a id=0x70 payload=017314cdff0000 charger_enable=1 U_batt=52.35V I_batt=-0.51A
+  34.7866s D0 OK  src=0x6c dst=0xab seq= 3584 response set=0x5a id=0x70 payload=00000200001605000082000000000074142700000014000000000000000000f400000000000001000000000200000000e80300040501 U_out=13.02V I_out=1.30A U_in=52.36V I_in=0.39A P=20W T=24.4°C Pmax=1000W U_12V=12.84V b50=0 b53=1
+  34.9841s D1 OK  src=0xab dst=0x6c seq= 3588 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  34.9876s D0 OK  src=0x6c dst=0xab seq= 3588 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  35.3840s D1 OK  src=0xab dst=0x6c seq= 3594 request set=0x5a id=0x70 payload=017314cdff0000 charger_enable=1 U_batt=52.35V I_batt=-0.51A
+  35.3867s D0 OK  src=0x6c dst=0xab seq= 3594 response set=0x5a id=0x70 payload=0000020000120500006e000000000074141d0000000f000000000000000000f400000000000001000000000200000000e80300000501 U_out=12.98V I_out=1.10A U_in=52.36V I_in=0.29A P=15W T=24.4°C Pmax=1000W U_12V=12.80V b50=0 b53=1
+  35.5845s D1 OK  src=0xab dst=0x6c seq= 3597 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  35.5880s D0 OK  src=0x6c dst=0xab seq= 3597 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  35.9840s D1 OK  src=0xab dst=0x6c seq= 3601 request set=0x5a id=0x70 payload=017314cdff0000 charger_enable=1 U_batt=52.35V I_batt=-0.51A
+  35.9867s D0 OK  src=0x6c dst=0xab seq= 3601 response set=0x5a id=0x70 payload=00000200001305000000000000000074140000000000000000000000000000f400000000000001000000000200000000e80300010501 U_out=12.99V I_out=0.00A U_in=52.36V I_in=0.00A P=0W T=24.4°C Pmax=1000W U_12V=12.81V b50=0 b53=1
+  36.1840s D1 OK  src=0xab dst=0x6c seq= 3603 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  36.1876s D0 OK  src=0x6c dst=0xab seq= 3603 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  36.5872s D0 OK  src=0x6c dst=0xab seq= 3607 response set=0x5a id=0x70 payload=00000200001505000000000000000078140000000000000000000000000000f400000000000001000000000200000000e80300060501 U_out=13.01V I_out=0.00A U_in=52.40V I_in=0.00A P=0W T=24.4°C Pmax=1000W U_12V=12.86V b50=0 b53=1
+  36.7841s D1 OK  src=0xab dst=0x6c seq= 3612 request set=0x5a id=0x71 payload=010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
+  36.7877s D0 OK  src=0x6c dst=0xab seq= 3612 response set=0x5a id=0x71 payload=00010200000000000064000032c832030032 mode=1 b1=2 P_a=0W P_b=100W U_a=12.80V U_b=13.00V b14=3 b16=50
