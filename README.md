@@ -24,7 +24,7 @@ Wireshark dissector.
 | 1 kW Super Fast Car Charger (`0x70` / `0x71`) | ✅ main fields decoded, both directions |
 | 12 V output cable | ✅ no protocol, identified by a 12 kΩ resistor |
 | Wake-up | ✅ station powers on when voltage is applied to the SDC power pins |
-| Expansion Battery 2000, drone cables, 1.8 kW solar charger | ❌ no captures yet |
+| Expansion Battery 2000, drone cables | ❌ no captures yet |
 | Signal pin mapping of the connector | ❓ not documented yet |
 
 ## Hardware / physical layer
@@ -34,8 +34,8 @@ Wireshark dissector.
 - **UART:** 115200 baud, 8N1, idle high, **two unidirectional lines**: one TX of the station, one TX of the accessory.
   The other two signal pins stayed high in the car adapter captures (presumably detection/ID pins).
 - **Polling:** the station is always the master; the accessory answers ~2–4 ms after each request.
-- **12 V output cable** (SDC to car socket / XT60): contains only a **12 kΩ resistor** as ID, no MCU.
-  The station then outputs 13.6 V / max. 10 A from an internal buck converter.
+- **12 V output cable** (SDC to car socket / XT60): identified by a **12 kΩ resistor** on the signal side, no UART traffic needed.
+  The station then outputs 13.6 V / max. 10 A from an internal buck converter (see [Accessory hardware](#accessory-hardware)).
 - **Wake-up:** a powered-off station turns on as soon as a voltage is present on the SDC power pins.
 
 ### Capturing
@@ -146,12 +146,13 @@ Cycle: `0x71` and `0x70` alternate, period 600 ms.
 ### `0x71` settings – request (station → charger), 17 bytes
 
 The charger answers with return code `00` followed by an exact echo of the 17 bytes.
+The DJI app offers **no settings** for this charger, so all values are chosen by the station firmware itself.
 
 | Offset | Size | Meaning | Unit |
 |---|---|---|---|
 | 0 | u8 | mode: `1` = station → 12 V battery ("charge"), `3` = 12 V battery → station ("recharge") | |
 | 1 | u8 | unknown (`2` in charge mode, `0` in recharge mode) | |
-| 4 | u16 | power setpoint (recharge: ramps 81 → 500 W, the app default) | W |
+| 4 | u16 | power setpoint (recharge: ramps 81 → 500 W) | W |
 | 8 | u16 | second power value (charge mode: 100) | W? |
 | 10 | u16 | 12.80 V (threshold?) | mV |
 | 12 | u16 | 13.00 V, **target voltage on the 12 V side** in charge mode (held exactly) | mV |
@@ -207,6 +208,48 @@ the assignment to the SDC port is partly **our interpretation**:
   (40 Ah, 40.0–58.4 V).
 - RS-485 transceivers (TPT75176H) on inverter and panel boards are an internal bus, **not** the SDC link.
 
+## Accessory hardware
+
+Findings from opened accessories. Functions are **derived from photos, not measured**, unless stated otherwise.
+
+### SDC to XT60 power cable (12 V)
+
+![PCB inside the SDC to XT60 cable: component side (top) and back side (bottom)](docs/sdc-xt60-cable-pcb.jpg)
+
+| Finding | Interpretation |
+|---|---|
+| PCB **PP004563.01**, date code BC 2509, pads marked `IN+` / `OUT+` | |
+| No inductor on the board | **No DC/DC converter** – the 13.6 V are generated inside the station |
+| 12 kΩ between the signal contacts (**measured**) | ID resistor; the station recognizes the cable without a handshake |
+| 5× **R750** (0.75 Ω, size 2512), 2 on top, 3 on the back | Too high for a current shunt and too low for a permanent load. Most likely pre-charge / anti-spark resistors for the input capacitors of connected devices, or an output discharge path. They cannot carry the full 10 A continuously, so they are probably bypassed or only used briefly |
+| Larger black parts in the plus path | Possibly MOSFETs (output switch, reverse-current protection) – **unconfirmed** |
+| Two round gold pads | Probably test points |
+
+To check: measure IN+ → OUT+ without power. A value between 0.15 Ω (all five in parallel) and 3.75 Ω (all in series) would support the pre-charge theory.
+
+### DJI 240 W power adapter with Mini SDC output (PCB ADS-240HLD-A V1.0)
+
+The area around the 3-pin output connector was inspected on a photo; traces run under solder mask and through vias,
+so this is the likely signal path, not a traced schematic.
+
+| Part | Likely function |
+|---|---|
+| 3-pin output connector | plus, minus and **one data line** (presumably half-duplex, single wire) |
+| TVS206 + large pads with vias | ESD / overvoltage protection right at the connector |
+| D207, R284–R286, D208/D209 | protection and series resistors of the data line in front of the MCU pin |
+| 4 round test pads | probably the MCU programming / debug interface (VDD, GND, clock, data) |
+| TVS205 / Q215 | further protection diode and a transistor, maybe level shifter or switch for the data line |
+| U202 | **Cmsemicon** MCU (logo visible), 24 pins → very likely **CMS8S6990** (SSOP-24) |
+
+[ChargerLab's teardown of the DJI 240 W adapter for the Mavic 4 Pro (CDX341-240)](https://www.chargerlab.com/teardown-of-dji-original-240w-power-adapter-for-mavic-4-pro-cdx341-240/)
+also lists a Cmsemicon CMS8S6990 as charging control MCU. That adapter's Mini SDC output is rated **11.2–17.6 V, 15 A, 240 W**,
+so the output voltage is variable and is most likely negotiated over the data line.
+
+**CMS8S6990:** 1T 8051 core up to 48 MHz, 16 KB flash, 256 B RAM + 1 KB XRAM, 1 KB data flash, 2× UART, I²C, SPI,
+12-bit ADC, op-amps, comparators, PWM. There is no dedicated SDC chip – the protocol lives in DJI's firmware
+(UART or bit-banging). The chip can be reprogrammed via Cmsemicon's 2-wire interface, but the DJI firmware is very likely
+read-protected; sniffing the data line is the realistic way in.
+
 ## Tools
 
 | File | Purpose |
@@ -242,10 +285,11 @@ Captures of the following would help a lot (with the decoder you only need a log
 
 - [ ] **DJI Power Expansion Battery 2000** – how does a battery register, is there authentication?
 - [ ] **Drone fast-charge cables** (Mavic 3, Air 3, …) – how is a voltage between 9–28 V requested?
-- [ ] **1.8 kW Solar/Car Super Fast Charger**, incl. the XT60 "DC OUT" port
 - [ ] 1 kW charger, 12 V → station with **both** lines
-- [ ] 1 kW charger while changing app settings (charge power, car battery voltage) to confirm `0x71`
+- [ ] 1 kW charger under different conditions (12 V battery nearly empty / full, engine running vs. off, station nearly full) to see whether the station changes the `0x71` values
 - [ ] physical mapping of the four signal pins, ID resistor values for other cables
+- [ ] **DJI 240 W adapter (Mini SDC)**: capture of the single data line while charging a battery – how is the output voltage (11.2–17.6 V) requested?
+- [ ] SDC to XT60 cable: confirm the function of the 0.75 Ω resistors and the parts in the plus path by measurement
 - [ ] meaning of the remaining unknown bytes
 
 Please open an issue or a pull request with your `.sr` file and a short description of what was connected.
