@@ -9,8 +9,8 @@ This repository contains what has been decoded so far, sample captures, a decode
 Wireshark dissector.
 
 <p align="center">
-  <img src="docs/test-setup-overview.jpg" width="45%" alt="DJI Power 1000 V2 with a tapped SDC plug and an 8-channel logic analyzer">
-  <img src="docs/test-setup-sdc-plug.jpg" width="45%" alt="Close-up: SDC plug with the four signal contacts and both power contacts wired out, free SDC socket below">
+  <img src="test-setup-overview.jpg" width="45%" alt="DJI Power 1000 V2 with a tapped SDC plug and an 8-channel logic analyzer">
+  <img src="test-setup-sdc-plug.jpg" width="45%" alt="Close-up: SDC plug with the four signal contacts and both power contacts wired out, free SDC socket below">
 </p>
 <p align="center"><em>Test setup: SDC plug with the four signal contacts (purple) and both power contacts wired out,
 a cheap 24 MHz / 8-channel logic analyzer with PulseView, and the accessory side of the cable.</em></p>
