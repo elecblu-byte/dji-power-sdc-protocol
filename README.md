@@ -222,7 +222,7 @@ Findings from opened accessories. Functions are **derived from photos, not measu
 
 ### SDC to XT60 power cable (12 V)
 
-![PCB inside the SDC to XT60 cable: component side (top) and back side (bottom)](docs/sdc-xt60-cable-pcb.jpg)
+![PCB inside the SDC to XT60 cable: component side (top) and back side (bottom)](sdc-xt60-cable-pcb.jpg)
 
 | Finding | Interpretation |
 |---|---|
