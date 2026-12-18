@@ -9,8 +9,8 @@ This repository contains what has been decoded so far, sample captures, a decode
 Wireshark dissector.
 
 <p align="center">
-  <img src="test-setup-overview.jpg" width="45%" alt="DJI Power 1000 V2 with a tapped SDC plug and an 8-channel logic analyzer">
-  <img src="test-setup-sdc-plug.jpg" width="45%" alt="Close-up: SDC plug with the four signal contacts and both power contacts wired out, free SDC socket below">
+  <img src="docs/test-setup-overview.jpg" width="45%" alt="DJI Power 1000 V2 with a tapped SDC plug and an 8-channel logic analyzer">
+  <img src="docs/test-setup-sdc-plug.jpg" width="45%" alt="Close-up: SDC plug with the four signal contacts and both power contacts wired out, free SDC socket below">
 </p>
 <p align="center"><em>Test setup: SDC plug with the four signal contacts (purple) and both power contacts wired out,
 a cheap 24 MHz / 8-channel logic analyzer with PulseView, and the accessory side of the cable.</em></p>
@@ -25,26 +25,69 @@ a cheap 24 MHz / 8-channel logic analyzer with PulseView, and the accessory side
 
 | Topic | Status |
 |---|---|
-| Physical layer (UART, levels, baud rate) | ✅ confirmed |
+| Physical layer (UART 115200 8N1, 3.3 V logic) | ✅ confirmed |
+| Pin functions (+5 V, ID, TxD, RxD) and ID resistors | ✅ documented by [yhzyhzyhz](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer), 12 kΩ confirmed here |
+| Physical position of pins 1–4 in the socket | ✅ from yhzyhzyhz' drawing, polarity matches our setup |
 | Frame format (DUML v1, CRC8/CRC16) | ✅ confirmed, all captured frames pass CRC |
 | Car power outlet adapter (`0x02` / `0x03`) | ✅ main fields decoded (charging direction) |
 | 1 kW Super Fast Car Charger (`0x70` / `0x71`) | ✅ main fields decoded, both directions |
-| 12 V output cable | ✅ no protocol, identified by a 12 kΩ resistor |
-| Wake-up | ✅ station powers on when voltage is applied to the SDC power pins |
-| Expansion Battery 2000, drone cables | ❌ no captures yet |
-| Signal pin mapping of the connector | ❓ not documented yet |
-| ESP32 experiment base ([`firmware/`](firmware/)) | 🧪 v0.1.0, PC-tested against captures, **not tested on hardware yet** |
+| Handshake (command set `0x00`) when an accessory is plugged in | ❓ known from yhzyhzyhz, not captured here yet (M3) |
+| 12 V output cable | ✅ no protocol, identified by a 12 kΩ ID resistor |
+| 24 V output (18 kΩ ID) | ❓ reported by yhzyhzyhz, not tested here (M4) |
+| Wake-up | ✅ via voltage on the SDC power pins; via 5 V on pin 1 reported by yhzyhzyhz (M5) |
+| Expansion Battery 2000 | 🟡 main fields decoded by yhzyhzyhz, no captures here |
+| Drone fast-charge cables | ❌ no captures yet |
+| ESP32 experiment base ([`firmware/`](firmware/)) | 🧪 v0.2.0, PC-tested against captures, **not tested on hardware yet** |
 
 ## Hardware / physical layer
 
-- **Connector:** two large power contacts (+ / −) and **four signal pins** arranged in a diamond between them.
-- **Signal levels:** max. 5 V. Use a level shifter or divider for 3.3 V MCUs (ESP32 etc.).
-- **UART:** 115200 baud, 8N1, idle high, **two unidirectional lines**: one TX of the station, one TX of the accessory.
-  The other two signal pins stayed high in the car adapter captures (presumably detection/ID pins).
+<p align="center"><img src="docs/sdc-port-pinout.svg" width="90%" alt="SDC port pinout, station side, front view"></p>
+
+### Pins
+
+Pin functions and ID values as published by
+[yhzyhzyhz/DJI_SDC_ReverseEngineer](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer) (numbering as in Amass'
+signal-pin numbering). The signal pins have **no own ground**; everything refers to the large minus contact.
+
+| Pin | Name | Function |
+|---|---|---|
+| 1 | +5 V VCC | supply for accessories; external 5 V on this pin **wakes the station** (the MPPT module does this) |
+| 2 | ID | analog input, **10 kΩ pull-up to 3.3 V** inside the station; the accessory pulls it down with a resistor |
+| 3 | SCL / TxD | 3.3 V logic: SMBus clock (drone battery charging) or UART |
+| 4 | SDA / RxD | 3.3 V logic: SMBus data or UART |
+| − | SDC− | reference for all signals |
+| + | SDC+ | battery voltage 32–58.4 V (bidirectional), or 13.6 V / 10 A with the 12 kΩ ID |
+
+Positions in the **station socket** (front view): pins **3 4 on top, 1 2 below**, minus left, plus right.
+On the **plug** the signal block is mirrored: 1 2 on top, 3 4 below. Whether "TxD/RxD" is named from the station's
+or the accessory's view is still open – check with M1.
+
+### ID resistor (pin 2 → minus, inside the accessory)
+
+| ID resistor | Accessory | Data lines |
+|---|---|---|
+| 1 kΩ | chargers, MPPT, car chargers | UART |
+| 2.2 kΩ | drone battery charging (screen stays off without a battery) | SMBus |
+| 12 kΩ | **12 V output** (SDC to XT60 / car socket) – **confirmed by measurement here** | – |
+| 18 kΩ | **24 V output** | – |
+| 45 kΩ | expansion battery | UART |
+
+### Connector
+
+According to yhzyhzyhz the SDC port is very close to an **Amass XT120(2+4)** connector (two 5.5 mm power contacts,
+four 2 mm signal pins) with minor differences in the plastic housing. Data of the Amass part from a retailer listing:
+120 A rated / 180 A peak, 500 V DC, contact resistance ≤ 0.2 mΩ (power) and ≤ 2 mΩ (signal), −20…120 °C,
+1000 mating cycles, recommended wire 8 AWG (power) and 20 AWG (signal). An Amass XT120(2+4) male plug is a candidate
+for DIY cables; check the fit before applying power.
+
+### Link
+
+- **UART:** 115200 baud, 8N1, idle high, **two unidirectional lines** (station TX, accessory TX), 3.3 V logic.
 - **Polling:** the station is always the master; the accessory answers ~2–4 ms after each request.
-- **12 V output cable** (SDC to car socket / XT60): identified by a **12 kΩ resistor** on the signal side, no UART traffic needed.
-  The station then outputs 13.6 V / max. 10 A from an internal buck converter (see [Accessory hardware](#accessory-hardware)).
-- **Wake-up:** a powered-off station turns on as soon as a voltage is present on the SDC power pins.
+- **12 V output cable:** only the 12 kΩ ID resistor, no UART traffic. The station outputs 13.6 V / max. 10 A
+  from an internal buck converter (see [Accessory hardware](#accessory-hardware)).
+- **Wake-up:** a powered-off station turns on when a voltage is present on the SDC power pins, and – according to
+  yhzyhzyhz – when 5 V are applied to pin 1.
 
 ### Capturing
 
@@ -67,7 +110,7 @@ Identical to the DUML framing used in DJI drones
 | CRC16 | over everything except the CRC16 itself, init `0x3692`, poly `0x1021` reflected (`0x8408`) |
 | `src` / `dst` | low 5 bits = device type, high 3 bits = index |
 | `attr` | `0x40` = request (ack wanted), `0x80` = response |
-| `cmd_set` | always `0x5a` on the SDC bus so far |
+| `cmd_set` | `0x00` during the handshake, then `0x5a` |
 
 ### Addresses seen
 
@@ -79,6 +122,40 @@ Identical to the DUML framing used in DJI drones
 
 Type 11 is "Battery" in the drone DUML tables. Note that the drone battery command set `0x0d` also contains a
 "Battery Authentication" command (`0x23`); whether the expansion battery uses it is unknown.
+
+### Handshake
+
+Our captures all started in the middle of a running session. yhzyhzyhz' host script (`host_mppt.py`), which plays
+the station towards an MPPT module, starts like this (shown without CRC16, the sequence number is a placeholder):
+
+```
+55 0E 04 66  AB 00  01 00  40  00 01  01     set 0x00 id 0x01, dst 0x00 – the reply's src is the accessory address
+55 0E 04 66  AB EB  01 00  40  5A 01  01     set 0x5a id 0x01
+then every 500 ms:  set 0x5a id 0x02 (status)  and  set 0x5a id 0x03 (control)
+```
+
+The content of the accessory's replies to the two handshake requests is not documented yet (measurement **M3**).
+Sequence numbers start at 1 after power-on and only increase; a reply uses the sequence number of its request.
+
+### Naming in yhzyhzyhz/DJI_SDC_ReverseEngineer
+
+That repository names messages by **byte 3**, which is actually the header **CRC8**. It only depends on the frame
+length, so it works as a message label as long as the length is fixed. Byte offsets there count from the start of the
+frame; payload offset = frame offset − 11.
+
+| Their name | Frame length | Here | Meaning |
+|---|---|---|---|
+| `0x66` | 14 | `0x02` request | station polls status (also used for the handshake frames) |
+| `0x9C` | 42 | `0x02` response | MPPT / adapter status |
+| `0x38` | 23 | `0x03` request | station → charger control |
+| `0x20` | 24 | `0x03` response | charger reply |
+| `0x2D` | 203 | ? | expansion battery → station |
+| `0xFC` | 22 | ? | station → expansion battery |
+
+The field offsets of their `0x9C` and ours for `0x02` match exactly (output voltage @5, input voltage @9,
+input current @11, charging flag @14, power @15, temperature @17, port voltages @19). Additional fields from their
+work: **number of inputs @13** and **input port voltages 1–3 @19–24** (3-port MPPT); output voltage/current are 0 on
+single-port units.
 
 All numbers below are **little-endian**. Offsets are **payload offsets** (byte 0 = first byte after `cmd_id`).
 Units marked with `?` are inferred from plausibility checks only.
@@ -120,6 +197,12 @@ Cycle: `0x02` every 800 ms, `0x03` 200 ms later.
 | 8 | u8 | soft-start ramp | % |
 
 The response starts with a return code and mirrors voltage and flags; the current field differs (meaning unknown).
+
+> [!NOTE]
+> **Two interpretations of offsets 1 and 3.** Here the values behave like the station's measured battery voltage and
+> current (sign changes with direction, −0.12 A at idle). yhzyhzyhz reads them as the **maximum voltage and current
+> the charger may deliver** (his host script sends 52.20 V / 7.65 A) and the reply as the values the charger has set.
+> Both can be true (the station may send its battery state as the limit). Measurement **M6** should settle it.
 
 ## Command set 0x5a – 1 kW Super Fast Car Charger (`0x6c`)
 
@@ -202,6 +285,18 @@ The DJI app offers **no settings** for this charger, so all values are chosen by
 
 Efficiency ~94 %. Although the power setpoint ramps to 500 W, the charger stays at **~30 A input current**.
 
+## Expansion battery (from yhzyhzyhz)
+
+Not captured here; summary of [yhzyhzyhz' findings](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer),
+converted to payload offsets (frame offset − 11). ID resistor 45 kΩ, UART.
+
+| Message | Direction | Payload offset | Meaning | Unit |
+|---|---|---|---|---|
+| frame length 203 (their `0x2D`) | battery → station | 66 | pack voltage | mV |
+| | | 74 | pack current, s16, + = charging the pack | mA |
+| | | 86–117 | 16 cell voltages, u16 each | 0.01 V |
+| frame length 22 (their `0xFC`) | station → battery | 6, bit 0 | LCD on/off | |
+
 ## Hardware notes (from the ChargerLab teardown)
 
 Based on [ChargerLab's teardown of the Power 1000 V2](https://www.chargerlab.com/teardown-of-dji-2600w-1024wh-power-1000-v2-portable-power-station/);
@@ -222,7 +317,7 @@ Findings from opened accessories. Functions are **derived from photos, not measu
 
 ### SDC to XT60 power cable (12 V)
 
-![PCB inside the SDC to XT60 cable: component side (top) and back side (bottom)](sdc-xt60-cable-pcb.jpg)
+![PCB inside the SDC to XT60 cable: component side (top) and back side (bottom)](docs/sdc-xt60-cable-pcb.jpg)
 
 | Finding | Interpretation |
 |---|---|
@@ -265,7 +360,7 @@ read-protected; sniffing the data line is the realistic way in.
 | [`tools/dji_sdc_decode.py`](tools/dji_sdc_decode.py) | decode a PulseView `.sr` capture (UART → DUML → fields), needs `numpy` |
 | [`tools/dji_sdc_sr2pcap.py`](tools/dji_sdc_sr2pcap.py) | convert `.sr` to pcap (DLT_USER0) for Wireshark |
 | [`tools/dji_power_sdc.lua`](tools/dji_power_sdc.lua) | Wireshark dissector for command set `0x5a` |
-| [`firmware/`](firmware/) | ESP32 firmware: sniffer, 12 V ID switch and 1 kW charger emulation (experimental) |
+| [`firmware/`](firmware/) | ESP32 firmware v0.2: sniffer with reply learning, ID resistors 1k/12k/18k, wake, 1 kW charger emulation (experimental) |
 
 ```bash
 pip install numpy
@@ -288,27 +383,38 @@ All captures from a DJI Power 1000 V2, 12 MHz, decoded and converted to pcap.
 | `captures/1kw-charger_station-to-12v_20w` | 1 kW charger, station supplies a 12 V battery (both directions of the link) |
 | `captures/1kw-charger_12v-to-station_400w_charger-side-only` | 1 kW charger, 12 V source charges the station at ~400 W (**charger TX only**) |
 
-## Open questions / help wanted
+## Next measurements
 
-Captures of the following would help a lot (with the decoder you only need a logic analyzer):
+Ordered by what unblocks the most. M1–M3 are the basis for a reliable ESP32 emulation.
 
-- [ ] **DJI Power Expansion Battery 2000** – how does a battery register, is there authentication?
-- [ ] **Drone fast-charge cables** (Mavic 3, Air 3, …) – how is a voltage between 9–28 V requested?
-- [ ] 1 kW charger, 12 V → station with **both** lines
-- [ ] 1 kW charger under different conditions (12 V battery nearly empty / full, engine running vs. off, station nearly full) to see whether the station changes the `0x71` values
-- [ ] physical mapping of the four signal pins, ID resistor values for other cables
-- [ ] **DJI 240 W adapter (Mini SDC)**: capture of the single data line while charging a battery – how is the output voltage (11.2–17.6 V) requested?
-- [ ] SDC to XT60 cable: confirm the function of the 0.75 Ω resistors and the parts in the plus path by measurement
-- [ ] meaning of the remaining unknown bytes
+| # | Measurement | How | Expected / why |
+|---|---|---|---|
+| **M1** | **Check pins and UART direction** | Station on, no accessory: DC voltage pin 1–4 → SDC−. Then compare with your earlier logic analyzer channels: which pin carried the station's TX? | Pin 1 ≈ 5 V (maybe only while awake), pin 2 ≈ 3.3 V, pins 3/4 ≈ 3.3 V idle. Tells whether pin 3 "TxD" is the station's or the accessory's TX. |
+| **M2** | **ID resistor of your accessories** | Accessory unplugged and unpowered: resistance pin 2 → minus of the plug. Car outlet adapter, 1 kW charger. | Expected 1 kΩ for both. Confirms the table above. |
+| **M3** | **Handshake from plug-in** | Logic analyzer on all four signal pins (+5 V pin through a divider), 12 MHz, start recording **before** plugging in the 1 kW charger, then the car adapter. | Replies to `0x00/0x01` and `0x5a/0x01`. The ESP32 emulator needs them. |
+| **M4** | **24 V output** | 18 kΩ from pin 2 to minus, multimeter on SDC+/−, then a small 24 V load through a fuse. | Does the station output 24 V? Current limit? |
+| **M5** | **Wake via pin 1** | Station off. Apply 5 V through 100 Ω to pin 1 for 1 s. | Station turns on? (needed for remote switching) |
+| **M6** | **Meaning of `0x03` offsets 1/3** | Car adapter charging at a known power; compare the values with the app and with a clamp meter on the SDC cable. | Measured battery values or limits? |
+| M7 | 1 kW charger, 12 V → station with **both** lines | as before, but both lines | completes the `0x71` picture in recharge mode |
+| M8 | SDC to XT60 cable, resistor network | Unpowered, IN+ → OUT+ | 0.15–3.75 Ω → pre-charge theory |
 
-Please open an issue or a pull request with your `.sr` file and a short description of what was connected.
+Captures of other accessories are very welcome (expansion battery, drone fast-charge cables, the DJI 240 W
+adapter with Mini SDC output, 1.8 kW solar/car charger). Please open an issue or a pull request with your `.sr` file
+and a short description of what was connected.
 
 ## Related projects
 
+- [yhzyhzyhz/DJI_SDC_ReverseEngineer](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer) – SDC pinout,
+  ID resistors, MPPT and expansion battery messages, Python host scripts (GPL-3.0). **Pin functions, ID values,
+  handshake and expansion battery fields in this README come from there.**
 - [o-gs/dji-firmware-tools](https://github.com/o-gs/dji-firmware-tools) – DUML documentation, Wireshark dissectors
 - [zuyan9/ha-dji-power-ble](https://github.com/zuyan9/ha-dji-power-ble) – Home Assistant, local Bluetooth control
 - [meinmotion/dji-power](https://github.com/meinmotion/dji-power) – Home Assistant, cloud or Bluetooth
 - [sleikang/dji_power_ble](https://github.com/sleikang/dji_power_ble) – Bluetooth protocol from the DJI Home APK
+
+## Acknowledgements
+
+Thanks to yhzyhzyhz for publishing the pinout and ID resistor values, and to the o-gs team for the DUML documentation.
 
 ## License
 
