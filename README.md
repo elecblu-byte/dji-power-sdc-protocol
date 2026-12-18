@@ -109,7 +109,7 @@ Identical to the DUML framing used in DJI drones
 | CRC8 | over the first 3 bytes, init `0x77`, poly `0x31` reflected (`0x8C`) |
 | CRC16 | over everything except the CRC16 itself, init `0x3692`, poly `0x1021` reflected (`0x8408`) |
 | `src` / `dst` | low 5 bits = device type, high 3 bits = index |
-| `attr` | `0x40` = request (ack wanted), `0x80` = response |
+| `attr` | bit 7 = response; bits 5–6 = ack wanted (0 none, 1 before, 2 after execution). `0x40` = request expecting a reply, `0x80` = response, `0x00` = request without reply |
 | `cmd_set` | `0x00` during the handshake, then `0x5a` |
 
 ### Addresses seen
@@ -119,23 +119,37 @@ Identical to the DUML framing used in DJI drones
 | `0xab` | 11 (battery class) / 5 | power station |
 | `0x8b` | 11 (battery class) / 4 | DJI Power Car Power Outlet to SDC Power Cable (12–30 V in, 100 W) |
 | `0x6c` | 12 / 3 | DJI Power 1 kW Super Fast Car Charger |
+| `0xeb` | 11 (battery class) / 7 | MPPT module used by yhzyhzyhz (host script; identified in PR #1 by @mistial-dev) |
+| `0x00` | – | "any device" – destination of the discovery request `0x00/0x01` |
 
 Type 11 is "Battery" in the drone DUML tables. Note that the drone battery command set `0x0d` also contains a
 "Battery Authentication" command (`0x23`); whether the expansion battery uses it is unknown.
 
 ### Handshake
 
-Our captures all started in the middle of a running session. yhzyhzyhz' host script (`host_mppt.py`), which plays
-the station towards an MPPT module, starts like this (shown without CRC16, the sequence number is a placeholder):
+Our captures all started in the middle of a running session. The sequence below comes from yhzyhzyhz' host script
+(`host_mppt.py`, which plays the station towards an MPPT module) and from the DUML rework
+"Identify SDC serial protocol as DJI DUML v1" by **[@mistial-dev](https://github.com/mistial-dev)** in
+[pull request #1](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer/pull/1) of that repository:
+
+1. Station sends `0x00/0x01` (DUML version query) to `0x00` = any device.
+2. The accessory replies; the **sender byte of the reply is its address**.
+3. Station sends `0x5a/0x01` to that address.
+4. Station polls `0x5a/0x02` (status) and `0x5a/0x03` (control).
+
+Complete frames from that pull request (self-test of its `duml.py`) (header CRC8 and CRC16 verified with our decoder):
 
 ```
-55 0E 04 66  AB 00  01 00  40  00 01  01     set 0x00 id 0x01, dst 0x00 – the reply's src is the accessory address
-55 0E 04 66  AB EB  01 00  40  5A 01  01     set 0x5a id 0x01
-then every 500 ms:  set 0x5a id 0x02 (status)  and  set 0x5a id 0x03 (control)
+55 0e 04 66 ab 00 01 00 40 00 01 01 37 91                    0x00/0x01  ab -> 00, payload 01
+55 0e 04 66 ab eb 01 00 40 5a 01 01 b4 35                    0x5a/0x01  ab -> eb, payload 01
+55 0e 04 66 ab eb 01 00 40 5a 02 01 dc 1f                    0x5a/0x02  ab -> eb, payload 01
+55 17 04 38 ab 00 01 00 40 5a 03 01 64 14 fd 02 01 01 00 71 01 1e 6d
+                                                             0x5a/0x03  payload 01 | 52.20 V | 7.65 A | 01 01 00 71 01
 ```
 
-The content of the accessory's replies to the two handshake requests is not documented yet (measurement **M3**).
+The content of the accessory's **replies** to `0x00/0x01` and `0x5a/0x01` is still unknown (measurement **M3**).
 Sequence numbers start at 1 after power-on and only increase; a reply uses the sequence number of its request.
+The frames above are also used as test vectors in `firmware/test_host`.
 
 ### Naming in yhzyhzyhz/DJI_SDC_ReverseEngineer
 
@@ -145,7 +159,7 @@ frame; payload offset = frame offset − 11.
 
 | Their name | Frame length | Here | Meaning |
 |---|---|---|---|
-| `0x66` | 14 | `0x02` request | station polls status (also used for the handshake frames) |
+| `0x66` | 14 | `0x00/0x01`, `0x5a/0x01`, `0x02` request | all 14-byte requests share this byte (version query, handshake, status poll) |
 | `0x9C` | 42 | `0x02` response | MPPT / adapter status |
 | `0x38` | 23 | `0x03` request | station → charger control |
 | `0x20` | 24 | `0x03` response | charger reply |
@@ -414,8 +428,16 @@ and a short description of what was connected.
 
 ## Acknowledgements
 
-Thanks to yhzyhzyhz for publishing the pinout and ID resistor values, and to the o-gs team for the DUML documentation.
+Thanks to yhzyhzyhz for publishing the pinout and ID resistor values, to [@mistial-dev](https://github.com/mistial-dev) for the DUML rework,
+attribute bits, MPPT address and reference frames in
+[pull request #1](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer/pull/1), and to the o-gs team for the DUML documentation.
 
 ## License
 
-[MIT](LICENSE). DJI and DJI Power are trademarks of SZ DJI Technology Co., Ltd.
+[GPL-3.0](LICENSE) – the same license as [yhzyhzyhz/DJI_SDC_ReverseEngineer](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer).
+DJI and DJI Power are trademarks of SZ DJI Technology Co., Ltd.
+
+---
+
+<sub>This README was written by Claude (Anthropic's AI assistant), based on the maintainer's measurements, logic analyzer
+captures and photos, and on the published work credited above.</sub>
