@@ -1,7 +1,7 @@
 # v0.2.0 – SDC pinout, ID resistors, handshake learning
 
 ## Documentation
-- **SDC port pinout drawing** (`docs/sdc-port-pinout.svg`): station socket front view, pins 1–4, polarity, ID resistor table
+- **SDC port pinout drawing** (`sdc-port-pinout.svg`): station socket front view, pins 1–4, polarity, ID resistor table
 - Pin functions, ID resistors (1k / 2.2k / 12k / 18k / 45k), handshake and expansion battery fields from
   [yhzyhzyhz/DJI_SDC_ReverseEngineer](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer), with a naming cross-reference
   (their message names are the header CRC8)
@@ -21,3 +21,9 @@
 - 24 V output (18 kΩ) untested
 
 **Warning:** experimental. The SDC port can deliver ~52 V at high current. Use a fuse and a small load.
+
+## Also included
+- Handshake sequence, attribute bits, MPPT address `0xeb` and four reference frames from
+  [pull request #1](https://github.com/yhzyhzyhz/DJI_SDC_ReverseEngineer/pull/1) by @mistial-dev
+  (used as test vectors in `firmware/test_host`)
+- Firmware ignores requests with attribute `0x00` (no reply wanted)
